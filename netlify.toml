@@ -1,0 +1,37 @@
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # ADMIN_USER / ADMIN_IP are short, non-secret values (like "admin") that match normal text in the code
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_USER,ADMIN_IP,PORT"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["admin.html", "admin.css", "admin.js", "db.seed.json", "db.json"]
+
+# API + admin panel run in the function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/server/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/.netlify/functions/server/admin"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/.netlify/functions/server/admin/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

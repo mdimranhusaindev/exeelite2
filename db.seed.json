@@ -1,0 +1,263 @@
+{
+  "settings": {
+    "siteTitle": "EXE Elite",
+    "offer": "",
+    "greeting": "Welcome to",
+    "heroTitle": "EXE Elite",
+    "typing": [
+      "Premium Free Fire c",
+      "Antiban Protection",
+      "Main ID Safe",
+      "ESP & Aimbot",
+      "Lifetime Updates"
+    ],
+    "heroDescription": "Discover our advanced Free Fire Antiban c system, built to deliver safe, stable, and high-performance gameplay with full main-ID protection.",
+    "statApps": "7+",
+    "statCustomers": "50K+",
+    "statSupport": "24/7",
+    "footerCopy": "© 2026 EXE Elite. All Rights Reserved.",
+    "discord": "https://discord.gg/qvFaUjYU7j",
+    "whatsapp": "https://wa.me/+8801849222100",
+    "telegram": "https://t.me/X2ZONE",
+    "facebook": "https://web.facebook.com/PANELZONE",
+    "freePanel": "https://drive.google.com/file/d/1FXX7xR7WPOYZeNBYG1q2bk9iBM6P5KDw/view?usp=sharing",
+    "onlineBuy": "https://dash.zinipay.com/PANEL-ZONE/product/99a55974-026b-4bef-b398-96735ee25568"
+  },
+  "products": [
+    {
+      "id": "p1",
+      "type": "product",
+      "category": "pc",
+      "title": "Premium Panel",
+      "description": "Advanced Free Fire , for main ID safety.",
+      "video": "red6F4b41dE",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "300 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "600 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "2000 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "3000 Tk"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p2",
+      "type": "product",
+      "category": "pc",
+      "title": "A Ai",
+      "description": "AI-powered intelligent",
+      "video": "eokDEkbRvbk",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "150 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "449 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "2500 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "3000 Tk"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p3",
+      "type": "product",
+      "category": "pc",
+      "title": "Streamer",
+      "description": "",
+      "video": "eokDEkbR",
+      "prices": [
+        {
+          "duration": "1 Month",
+          "price": "1000 Tk"
+        },
+        {
+          "duration": "1 OB",
+          "price": "1800 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "6000 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "8000 Tk"
+        }
+      ],
+      "highlight": true,
+      "visible": true
+    },
+    {
+      "id": "p4",
+      "type": "product",
+      "category": "pc",
+      "title": "UID Emulator",
+      "description": "",
+      "video": "MBZppizY43M",
+      "prices": [
+        {
+          "duration": "1 month",
+          "price": "600 Tk"
+        },
+        {
+          "duration": "1 OB",
+          "price": "900 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "2500 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "3000 Tk"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p5",
+      "type": "product",
+      "category": "pc",
+      "title": "Mo",
+      "description": "",
+      "video": "7lLA4",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "200 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "600 Tk"
+        },
+        {
+          "duration": "1 OB",
+          "price": "1000 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "2000 Tk"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p6",
+      "type": "product",
+      "category": "pc",
+      "title": "Emote",
+      "description": "ok video, zero detection",
+      "video": "7lLA4",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "150 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "480 Tk"
+        },
+        {
+          "duration": "1 OB",
+          "price": "750 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "---"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p7",
+      "type": "product",
+      "category": "nonroot",
+      "title": "Non Root Android",
+      "description": "",
+      "video": "7lLSA4",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "200 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "350 Tk"
+        },
+        {
+          "duration": "1 OB",
+          "price": "650 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "---"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p8",
+      "type": "product",
+      "category": "root",
+      "title": "Root Phone",
+      "description": ".",
+      "video": "7lLS4",
+      "prices": [
+        {
+          "duration": "1 Weak",
+          "price": "350 Tk"
+        },
+        {
+          "duration": "1 Month",
+          "price": "600 Tk"
+        },
+        {
+          "duration": "1 Year",
+          "price": "2200 Tk"
+        },
+        {
+          "duration": "Lifetime",
+          "price": "4000 Tk"
+        }
+      ],
+      "highlight": false,
+      "visible": true
+    },
+    {
+      "id": "p9",
+      "type": "coming",
+      "category": "iphone",
+      "title": "iPhone Panel",
+      "description": "Coming Soon",
+      "video": "",
+      "prices": [],
+      "highlight": false,
+      "visible": true
+    }
+  ]
+}

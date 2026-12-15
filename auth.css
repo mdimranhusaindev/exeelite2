@@ -1,0 +1,66 @@
+/* PANEL ZONE — login UI */
+.nav-auth { display: flex; align-items: center; line-height: 1; }
+.auth-btn {
+  font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; color: #fff;
+  padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(130, 0, 255, .6);
+  background: linear-gradient(135deg, #9608FF, #8200FF); transition: transform .15s, filter .15s;
+}
+.auth-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.nav-user { display: flex; align-items: center; gap: 10px; }
+.nav-user img, .nav-user-ph {
+  width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid rgba(130, 0, 255, .7);
+}
+.nav-user-ph { display: grid; place-items: center; background: #9608FF; color: #fff; font-weight: 700; }
+.nav-user-name { color: #fff; font-size: .9rem; font-weight: 500; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-user .auth-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); padding: 6px 14px; }
+
+/* locked area shown to visitors who are not logged in */
+.locked-cover { min-height: 70vh; display: grid; place-items: center; padding: 4rem 1rem; }
+.locked-card {
+  position: relative; overflow: hidden; width: 100%; max-width: 460px; text-align: center; color: #fff;
+  padding: 2.75rem 2rem 2.25rem; border-radius: 20px;
+  background: linear-gradient(160deg, #240B35 0%, #190726 100%);
+  border: 1px solid rgba(196, 120, 255, .16);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .2);
+}
+.locked-card::before { /* thin brand line on top */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #9608FF, #8200FF, #A738FF);
+}
+.lock-icon {
+  width: 64px; height: 64px; margin: 0 auto 1.25rem; display: grid; place-items: center; border-radius: 18px;
+  color: #E2BFFF; background: rgba(150, 8, 255, .14); border: 1px solid rgba(167, 56, 255, .35);
+  box-shadow: 0 8px 24px -8px rgba(150, 8, 255, .6);
+}
+.locked-card h2 { margin: 0 0 .7rem; font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; }
+.locked-card p { margin: 0 0 1.6rem; color: #C3A9D5; line-height: 1.65; font-size: .97rem; }
+.g-slot { display: flex; justify-content: center; min-height: 44px; }
+.g-slot > div { border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .7); }
+.locked-card p.auth-note, .login-popup p.auth-note {
+  margin: 1.1rem 0 0; font-size: .8rem; color: #A07FB8; line-height: 1.4;
+}
+.login-popup { text-align: center; }
+.login-popup .popup-subtitle { margin-bottom: 1.4rem; }
+.locked-card p.auth-err, .login-popup p.auth-err { color: #fca5a5; min-height: 1.2em; margin: .75rem 0 0; font-size: .88rem; }
+
+@media (max-width: 768px) {
+  .nav-auth { justify-content: center; padding: .5rem 0; }
+  .nav-user-name { max-width: 160px; }
+}
+/* Neon pro finish */
+.auth-btn { border: 1px solid #A439FF; background: linear-gradient(135deg, #9608FF, #8400FF); box-shadow: 0 0 14px rgba(150, 8, 255,.55); }
+.nav-user img, .nav-user-ph { border: 2px solid #8200FF; box-shadow: 0 0 12px rgba(130, 0, 255,.65); }
+.nav-user-ph { background: linear-gradient(135deg, #9608FF, #8400FF); }
+.nav-user .auth-btn { background: rgba(19, 3, 30,.7); border: 1.5px solid #8200FF; box-shadow: 0 0 10px rgba(130, 0, 255,.4); color: #fff; }
+.nav-user .auth-btn:hover { background: rgba(140, 0, 255,.2); box-shadow: 0 0 18px rgba(130, 0, 255,.6); }
+.locked-card { border: 1px solid rgba(136, 0, 255,.5); box-shadow: 0 0 30px rgba(144, 0, 255,.35), 0 24px 60px -12px rgba(0,0,0,.7); }
+.lock-icon { border-color: rgba(130, 0, 255,.6); box-shadow: 0 0 20px rgba(140, 0, 255,.5); color: #C07DFC; }
+/* Royal Violet & Gold */
+.auth-btn { color: #1B0B33; background: linear-gradient(135deg, #FFD76A, #F5B301 55%, #C98A00); border: 1px solid rgba(255, 215, 106, .75); box-shadow: 0 0 14px rgba(245, 179, 1, .4); font-family: var(--font-display, inherit); font-weight: 700; }
+.nav-user img, .nav-user-ph { border-color: #F5B301; box-shadow: 0 0 12px rgba(245, 179, 1, .55); }
+.nav-user-ph { background: linear-gradient(135deg, #7C3AED, #A855F7); }
+.nav-user .auth-btn { color: #fff; background: rgba(20, 10, 43, .7); border: 1.5px solid #A855F7; box-shadow: 0 0 10px rgba(168, 85, 247, .4); }
+.nav-user .auth-btn:hover { background: rgba(124, 58, 237, .3); box-shadow: 0 0 18px rgba(168, 85, 247, .6); }
+.locked-card::before { background: linear-gradient(90deg, #7C3AED, #F5B301, #A855F7); }
+.lock-icon { color: #FFD76A; border-color: rgba(245, 179, 1, .6); background: rgba(124, 58, 237, .18); box-shadow: 0 0 20px rgba(245, 179, 1, .3); }
