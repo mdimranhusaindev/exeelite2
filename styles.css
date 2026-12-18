@@ -2218,13 +2218,19 @@ body::before {
         color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* official brand colours (hover) */
+.pz-footer-social a[aria-label="Facebook"] { --brand: #1877F2; --brand-rgb: 24, 119, 242; }
+.pz-footer-social a[aria-label="WhatsApp"] { --brand: #25D366; --brand-rgb: 37, 211, 102; }
+.pz-footer-social a[aria-label="Discord"]  { --brand: #5865F2; --brand-rgb: 88, 101, 242; }
+.pz-footer-social a[aria-label="Telegram"] { --brand: #26A5E4; --brand-rgb: 38, 165, 228; }
+
 .pz-footer-social a:hover,
 .pz-footer-social a:focus-visible {
-    color: #fff;
-    background: linear-gradient(135deg, #087BFF 0%, #00C8FF 100%);
-    border-color: transparent;
+    color: var(--brand, #fff);
+    background: rgba(var(--brand-rgb, 8, 123, 255), 0.16);
+    border-color: rgba(var(--brand-rgb, 8, 123, 255), 0.7);
     transform: translateY(-3px);
-    box-shadow: 0 10px 22px -6px rgba(8, 123, 255, 0.75);
+    box-shadow: 0 10px 22px -6px rgba(var(--brand-rgb, 8, 123, 255), 0.75);
     outline: none;
 }
 
@@ -2733,7 +2739,27 @@ html.pz-char-drag,  html.pz-char-drag *  { cursor: grabbing !important; user-sel
    Out of stock (set per product in the admin panel)
    ===================================================== */
 .product-card.out-of-stock { cursor: default; }
-.product-card.out-of-stock > *:not(.stock-badge):not(.card-badge):not(.tilt-glare):not(.buy-btn) {
+.cond-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 6;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    pointer-events: none;
+}
+.cond-badge.cond-new { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); }
+.cond-badge.cond-used { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45); }
+.product-card.out-of-stock .cond-badge { top: 46px; }
+@media (max-width: 768px) {
+    .cond-badge { top: 8px; right: 8px; padding: 0.2rem 0.55rem; font-size: 0.62rem; }
+    .product-card.out-of-stock .cond-badge { top: 32px; }
+}
+.product-card.out-of-stock > *:not(.stock-badge):not(.cond-badge):not(.card-badge):not(.tilt-glare):not(.buy-btn) {
     opacity: 0.45;
     filter: grayscale(0.6);
 }
@@ -2822,7 +2848,7 @@ body::before,
     pointer-events: none;
     background:
         /* soft glow on the right edge, behind the screenshot */
-        radial-gradient(ellipse 38% 70% at 100% 55%, rgba(0, 135, 255, 0.38), transparent 72%),
+        radial-gradient(ellipse 38% 70% at 0% 55%, rgba(0, 135, 255, 0.38), transparent 72%),
         radial-gradient(ellipse 30% 40% at 100% 100%, rgba(0, 170, 255, 0.20), transparent 70%),
         radial-gradient(ellipse 35% 50% at 0% 100%, rgba(0, 80, 220, 0.16), transparent 70%),
         /* glass panels: feathered fill + soft light edge + gentle fade-out (no hard lines) */
@@ -3002,4 +3028,363 @@ body::before,
 @media (max-width: 768px) {
     .hero-slider { border-width: 6px; border-radius: 20px; }
     .hero-slider::after { border-radius: 14px; }
+}
+
+.contact-group { margin: 14px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #a78bfa; text-align: left; }
+.contact-popup .popup-content { max-height: 90vh; overflow-y: auto; }
+
+.product-img { margin: 0 0 14px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.04); }
+.product-img img { display: block; width: 100%; height: 200px; object-fit: cover; }
+/* PC Accessories: sub-category list on the left */
+/* full screen width, so the list sits at the left edge */
+.acc-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    margin: 0 calc(50% - 50vw);
+    padding: 0 1.5rem;
+}
+
+/* 6 buttons per column, then a new column to the right.
+   The list takes real space, so the Products section always contains it. */
+.sub-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, max-content);
+    grid-auto-columns: 130px;
+    gap: 0.6rem;
+}
+
+.sub-tabs .product-tab {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.products {
+    overflow-x: clip;
+}
+
+/* keep the title clear of the category badge on cards without a picture or video */
+.product-card:not(:has(.product-img, .video-container)) h3 {
+    padding-top: 3.2rem;
+}
+
+@media (max-width: 768px) {
+    .acc-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    .sub-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* squarer sub-category buttons only (change 8px to adjust) */
+.sub-tabs .product-tab {
+    border-radius: 8px;
+}
+
+/* =====================================================
+   Free Panel: notification badge on the nav button + card
+   ===================================================== */
+.free-wrap { position: relative; }
+button.free { font-family: inherit; -webkit-appearance: none; appearance: none; }
+.fp-badge {
+    position: absolute; top: -7px; right: -7px; z-index: 2; pointer-events: none;
+    min-width: 21px; height: 21px; padding: 0 6px; border-radius: 99px;
+    background: #ef4444; color: #fff; font-size: 12px; font-weight: 700; line-height: 1;
+    display: grid; place-items: center; box-shadow: 0 0 0 2px #050a18, 0 4px 10px rgba(239, 68, 68, 0.6);
+    animation: fpBadgePop 0.4s cubic-bezier(.2, .9, .3, 1.5);
+}
+@keyframes fpBadgePop { from { transform: scale(0); } to { transform: scale(1); } }
+.free.has-new { animation: fpPulse 1.8s ease-in-out infinite; }
+@keyframes fpPulse {
+    0%, 100% { box-shadow: 0 0 16px rgba(8, 123, 255, 0.65), 0 0 38px rgba(0, 191, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+    50% { box-shadow: 0 0 26px #087BFF, 0 0 60px rgba(0, 200, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) { .free.has-new, .fp-badge { animation: none; } }
+
+.fp-list { display: flex; flex-direction: column; gap: 0.9rem; max-height: 60vh; overflow-y: auto; padding: 4px; }
+.fp-item {
+    display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.1rem; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.fp-note { margin: 0; font-weight: 600; color: #bfe3ff; }
+.fp-row { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.fp-label { flex: none; width: 76px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
+.fp-row code {
+    flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 0.4rem 0.6rem; border-radius: 8px;
+    font-size: 0.95rem; color: #00C8FF; background: rgba(0, 0, 0, 0.35);
+}
+.fp-copy {
+    flex: none; padding: 0.3rem 0.75rem; border-radius: 99px; cursor: pointer; font: inherit; font-size: 0.78rem;
+    color: #bfe3ff; background: rgba(8, 123, 255, 0.15); border: 1px solid rgba(120, 190, 255, 0.35);
+}
+.fp-copy:hover { background: rgba(8, 123, 255, 0.35); }
+.fp-file {
+    display: block; text-align: center; padding: 0.7rem; border-radius: 10px; font-weight: 700; text-decoration: none;
+    color: #fff; background: linear-gradient(135deg, #087BFF 0%, #00C8FF 100%);
+}
+.fp-file:hover { filter: brightness(1.1); }
+
+.fp-more { text-align: center; text-decoration: none; margin-top: 0.9rem; }
+/* =====================================================
+   Hero background picture (set from Admin -> Site Settings)
+   index.html sets --hero-bg and --hero-dim and adds html.has-hero-bg
+   ===================================================== */
+html.has-hero-bg .hero::before {
+    background:
+        linear-gradient(rgba(2, 8, 22, var(--hero-dim, 0.65)), rgba(2, 8, 22, calc(var(--hero-dim, 0.65) + 0.15))),
+        var(--hero-bg) center / cover no-repeat;
+}
+@media (max-width: 768px) {
+    html.has-hero-bg .hero::before { background-position: 30% center; }
+}
+
+
+/* =====================================================
+   Desktop hero layout: screenshot slider on the LEFT,
+   welcome text + character on the RIGHT.
+   Phones / tablets (<=1024px) keep the stacked layout (text first).
+   ===================================================== */
+@media (min-width: 1025px) {
+    .hero-content > .hero-slider {
+        order: 1;
+        justify-self: start;
+    }
+    .hero-content > .hero-text {
+        order: 2;
+        justify-self: start;
+        min-width: 0;
+    }
+}
+/* narrower desktops: keep the character (it hangs past the end of the title) inside the screen */
+@media (min-width: 1025px) and (max-width: 1500px) {
+    .hero-content { padding-right: clamp(0px, 7vw, 130px); }
+}
+@media (min-width: 1025px) and (max-width: 1280px) {
+    .hero-content { padding-right: clamp(0px, 12vw, 160px); }
+}
+
+
+/* =====================================================
+   Hero (desktop): text block moved to the right edge of the
+   container (lines up with the navbar's right side) + the
+   character sits on the end of the title again.
+   ===================================================== */
+@media (min-width: 1025px) {
+    .hero-content > .hero-text { justify-self: end; }
+}
+
+/* =====================================================
+   Hero text: rises up from the bottom, one line after another
+   ===================================================== */
+@keyframes heroRise {
+    from { opacity: 0; transform: translateY(70px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* blur runs on its own animation: it clears EVENLY over the whole time and is fully sharp exactly at the end */
+@keyframes heroBlur {
+    from { filter: blur(14px); }
+    to   { filter: blur(0); }
+}
+.hero-text { animation: none; }
+.hero-text > .greeting,
+.hero-text > .hero-title-seat,
+.hero-text > .typing-container,
+.hero-text > .hero-description,
+.hero-text > .hero-buttons {
+    animation: heroRise 1.4s cubic-bezier(.25, .6, .3, 1) both, heroBlur 1.4s linear both;
+}
+.hero-text > .hero-title-seat    { animation-delay: 0.15s; }
+.hero-text > .typing-container   { animation-delay: 0.35s; }
+.hero-text > .hero-description   { animation-delay: 0.55s; }
+.hero-text > .hero-buttons       { animation-delay: 0.75s; }
+.hero-text > .hero-title-seat .hero-title { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+    .hero-text > * { animation: none !important; }
+}
+
+/* =====================================================
+   Desktop: slider (and the character sitting on it) shifted left,
+   so the character in the hero background picture is visible.
+   Change the 150px to move it more / less.
+   ===================================================== */
+@media (min-width: 1025px) {
+    .hero-content > .hero-slider {
+        translate: calc(-1 * min(150px, max(0px, (100vw - 1400px) / 2 + 20px))) 0;
+    }
+}
+
+
+/* =====================================================
+   Hero entrance: background picture first, then everything
+   slides in one after another (starts when index.html adds html.hero-ready)
+   ===================================================== */
+html:not(.hero-ready) .hero-text > *,
+html:not(.hero-ready) .hero-slider,
+html:not(.hero-ready) .hero-character,
+html:not(.hero-ready) .scroll-indicator {
+    animation: none !important;
+    opacity: 0;
+}
+@keyframes heroSlideIn {
+    from { opacity: 0; transform: translateY(60px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+html.hero-ready .hero-text > .offer { animation: heroRise 1.4s cubic-bezier(.25, .6, .3, 1) both, heroBlur 1.4s linear both; }
+html.hero-ready .hero-text > .greeting { animation-delay: 0.1s; }
+html.hero-ready .hero-text > .hero-title-seat { animation-delay: 0.3s; }
+html.hero-ready .hero-text > .typing-container { animation-delay: 0.5s; }
+html.hero-ready .hero-text > .hero-description { animation-delay: 0.7s; }
+html.hero-ready .hero-text > .hero-buttons { animation-delay: 0.9s; }
+html.hero-ready .hero-slider { animation: heroSlideIn 1.1s cubic-bezier(.22, .8, .3, 1) 0.4s backwards; }
+html.hero-ready .hero-character { animation-delay: 1.3s; }
+html.hero-ready .scroll-indicator { animation-delay: 1.6s; }
+@media (prefers-reduced-motion: reduce) {
+    html.hero-ready .hero-slider { animation: none; }
+}
+
+
+/* Hero background picture fades in smoothly when it is ready (no sudden pop) */
+@keyframes heroBgFade { from { opacity: 0; } to { opacity: 1; } }
+html.has-hero-bg .hero::before { animation: heroBgFade 1.2s ease-out; }
+
+/* Hero text: no sudden "snap to sharp" at the end of the animation.
+   The animation now ends exactly on blur(0) and STAYS there (fill-mode: both),
+   so the browser never switches the text from "blurred layer" to "normal text" at the last frame. */
+html.hero-ready .hero-text > .greeting,
+html.hero-ready .hero-text > .hero-title-seat,
+html.hero-ready .hero-text > .typing-container,
+html.hero-ready .hero-text > .hero-description,
+html.hero-ready .hero-text > .hero-buttons,
+html.hero-ready .hero-text > .offer {
+    animation-fill-mode: both, both;
+    animation-duration: 1.4s, 1.4s;
+    animation-timing-function: cubic-bezier(.25, .6, .3, 1), linear;   /* move/fade: ease-out, blur: even */
+}
+
+
+/* =====================================================
+   Hero entrance — FINAL: one single, smooth "blurry -> clear" effect
+   - start frame and end frame have the SAME position / size (no movement, no scaling),
+     only blur + transparency change, from fully blurry to fully clear
+   - everything uses the same 1.4s linear animation, so nothing "beats" or jumps at the end
+   - the character fades in together with the title (she is inside it), no separate drop-in
+   ===================================================== */
+@keyframes heroClear {
+    from { opacity: 0; filter: blur(14px); }
+    to   { opacity: 1; filter: blur(0); }
+}
+html.hero-ready .hero-text > .offer,
+html.hero-ready .hero-text > .greeting,
+html.hero-ready .hero-text > .hero-title-seat,
+html.hero-ready .hero-text > .typing-container,
+html.hero-ready .hero-text > .hero-description,
+html.hero-ready .hero-text > .hero-buttons,
+html.hero-ready .hero-slider,
+html.hero-ready .scroll-indicator {
+    animation: heroClear 0.8s linear both;
+}
+html.hero-ready .hero-character { animation: none; }
+
+html.hero-ready .hero-text > .offer            { animation-delay: 0s; }
+html.hero-ready .hero-text > .greeting         { animation-delay: 0.05s; }
+html.hero-ready .hero-text > .hero-title-seat  { animation-delay: 0.1s; }
+html.hero-ready .hero-slider                   { animation-delay: 0.1s; }
+html.hero-ready .hero-text > .typing-container { animation-delay: 0.18s; }
+html.hero-ready .hero-text > .hero-description { animation-delay: 0.26s; }
+html.hero-ready .hero-text > .hero-buttons     { animation-delay: 0.34s; }
+html.hero-ready .scroll-indicator              { animation-delay: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+    html.hero-ready .hero-text > *,
+    html.hero-ready .hero-slider,
+    html.hero-ready .scroll-indicator { animation: none; }
+}
+
+/* Character always on TOP of everything in the hero.
+   (the blur animation makes every text block its own layer, and later blocks were painting over her,
+   so the title block that holds her is lifted above the others) */
+.hero-text > .hero-title-seat { position: relative; z-index: 20; }
+.hero-text > .hero-title-seat .hero-character { z-index: 30; }
+
+/* =====================================================
+   Hero (desktop): all the text lines are aligned to the RIGHT edge,
+   so greeting, title, typing line, description and buttons all end on the same line
+   ===================================================== */
+@media (min-width: 1025px) {
+    .hero-content > .hero-text { text-align: right; }
+    .hero-text > .hero-title-seat,
+    .hero-text > .hero-description { margin-left: auto; }
+    .hero-text > .hero-buttons { justify-content: flex-end; }
+    /* only "Welcome to" stays on the LEFT of the text block */
+    .hero-text > .greeting { display: block; text-align: left; }
+}
+
+/* =====================================================
+   Hero text block (desktop) - polished look
+   - "WELCOME TO" small label with a fine line running to the right edge
+   - title with a soft white-to-ice gradient and a gentle glow
+   - typing line in an accent gradient
+   - description with a thin accent bar on the right edge
+   - buttons same size, glassy secondary button
+   ===================================================== */
+@media (min-width: 1025px) {
+    .hero-text > .greeting {
+        display: flex; align-items: center; gap: 1rem;
+        width: 100%;
+        font-size: 0.9rem; font-weight: 500;
+        letter-spacing: 0.38em; text-transform: uppercase;
+        color: #9db6ff;
+        margin-bottom: 0.6rem;
+    }
+    .hero-text > .greeting::after {
+        content: ""; flex: 1; height: 1px;
+        background: linear-gradient(90deg, rgba(120, 170, 255, 0.65), rgba(120, 170, 255, 0.04));
+    }
+
+    .hero-text .hero-title { filter: drop-shadow(0 8px 28px rgba(0, 140, 255, 0.32)); margin-bottom: 0.4rem; }
+    .hero-text .hero-title .name {
+        background: linear-gradient(180deg, #ffffff 35%, #b4d3ff 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        letter-spacing: -0.015em;
+    }
+
+    .hero-text > .typing-container { font-size: 1.7rem; font-weight: 600; margin-bottom: 1.3rem; }
+    .hero-text .typing-text {
+        background: linear-gradient(90deg, #4db8ff, #8ff3ff);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero-text .typing-cursor { color: #8ff3ff; -webkit-text-fill-color: #8ff3ff; }
+
+    .hero-text > .hero-description {
+        font-size: 1.05rem; line-height: 1.9;
+        color: rgba(214, 224, 255, 0.8);
+        padding-right: 1.4rem;
+        margin-bottom: 2.2rem;
+        border-right: 3px solid;
+        border-image: linear-gradient(180deg, #19a4ff, rgba(25, 164, 255, 0)) 1;
+    }
+
+    .hero-text > .hero-buttons { gap: 1rem; }
+    .hero-text > .hero-buttons .btn {
+        min-width: 180px; text-align: center; justify-content: center;
+        padding: 1rem 2rem; letter-spacing: 0.02em;
+    }
+    .hero-text > .hero-buttons .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .hero-text > .hero-buttons .btn-secondary:hover { border-color: #38c8ff; background: rgba(56, 200, 255, 0.12); }
 }
